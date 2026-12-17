@@ -76,6 +76,38 @@ const ensureTitleField = async (strapi: Core.Strapi) => {
   }
 };
 
+/**
+ * Etiquetas y ayudas en español para los campos nuevos del admin. Solo se aplican si el campo
+ * todavía tiene la etiqueta por defecto (el nombre técnico), para no pisar lo que edite el equipo.
+ */
+const FIELD_LABELS: Record<string, Record<string, { label: string; description: string }>> = {
+  'footer.footer': {
+    imagen: {
+      label: 'Imagen del footer',
+      description: 'Foto que se integra al footer. Se recomienda una imagen horizontal.',
+    },
+    imagenModo: {
+      label: 'Cómo se muestra la imagen',
+      description: 'fondo: la imagen queda detrás del contenido del footer. arriba: se muestra como una tira encima del footer.',
+    },
+    imagenOscurecer: {
+      label: 'Oscurecer la imagen de fondo',
+      description: 'Qué tanto se oscurece la foto para que el texto del footer se lea (solo con modo "fondo").',
+    },
+  },
+};
+
+/** Las entradas creadas antes de agregar los selectores del footer quedan sin valor: se completan con el valor por defecto. */
+const backfillFooterImageModes = async (strapi: Core.Strapi) => {
+  const knex = strapi.db.connection;
+  const table = 'components_footer_footers';
+  if (!(await knex.schema.hasTable(table))) return;
+  if (!(await knex.schema.hasColumn(table, 'imagen_modo'))) return;
+  const a = await knex(table).whereNull('imagen_modo').update({ imagen_modo: 'fondo' });
+  const b = await knex(table).whereNull('imagen_oscurecer').update({ imagen_oscurecer: 'medio' });
+  if (a || b) strapi.log.info('[footer] imagenModo / imagenOscurecer completados con su valor por defecto');
+};
+
 const ensureEditableFields = async (strapi: Core.Strapi) => {
   const service: any = strapi.plugin('content-manager')?.service('components');
   if (!service) return;
@@ -96,9 +128,19 @@ const ensureEditableFields = async (strapi: Core.Strapi) => {
         const edit = conf.metadatas[name]?.edit;
         return !inLayout.has(name) || edit?.visible === false || edit?.editable === false;
       });
-      if (toFix.length === 0) continue;
+      const labels = FIELD_LABELS[uid] ?? {};
+      const toLabel = Object.keys(labels).filter(
+        (name) => schema.attributes[name] && (conf.metadatas[name]?.edit?.label ?? name) === name,
+      );
+      if (toFix.length === 0 && toLabel.length === 0) continue;
 
       const metadatas = { ...conf.metadatas };
+      for (const name of toLabel) {
+        metadatas[name] = {
+          ...metadatas[name],
+          edit: { ...(metadatas[name]?.edit ?? {}), ...labels[name] },
+        };
+      }
       for (const name of toFix) {
         metadatas[name] = {
           ...metadatas[name],
@@ -113,7 +155,7 @@ const ensureEditableFields = async (strapi: Core.Strapi) => {
         metadatas,
         layouts: { ...conf.layouts, edit },
       });
-      strapi.log.info(`[admin] ${uid}: campos restaurados en el formulario (${toFix.join(', ')})`);
+      strapi.log.info(`[admin] ${uid}: formulario actualizado (campos: ${toFix.join(', ') || '-'}; etiquetas: ${toLabel.join(', ') || '-'})`);
     } catch (error) {
       strapi.log.warn(`[admin] No se pudo revisar el formulario de ${uid}: ${(error as Error).message}`);
     }
@@ -125,6 +167,7 @@ export default {
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await backfillMenuNavType(strapi);
+    await backfillFooterImageModes(strapi);
     await ensureEditableFields(strapi);
     await ensureTitleField(strapi);
   },
