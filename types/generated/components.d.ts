@@ -509,6 +509,27 @@ export interface SectionsTextSliderSection extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSeo extends Struct.ComponentSchema {
+  collectionName: 'components_shared_seos';
+  info: {
+    description: 'C\u00F3mo aparece la p\u00E1gina en Google y al compartirla';
+    displayName: 'SEO y compartir en redes';
+    icon: 'search';
+  };
+  attributes: {
+    imagenCompartir: Schema.Attribute.Media<'images'>;
+    metaDescripcion: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 170;
+      }>;
+    metaTitulo: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 70;
+      }>;
+    noIndexar: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -539,6 +560,7 @@ declare module '@strapi/strapi' {
       'sections.silder-section': SectionsSilderSection;
       'sections.text-slider': SectionsTextSlider;
       'sections.text-slider-section': SectionsTextSliderSection;
+      'shared.seo': SharedSeo;
     }
   }
 }

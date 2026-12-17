@@ -40,6 +40,11 @@
         "sections.cifras",
         "sections.contenido-indexado"
       ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
     }
   }
 }

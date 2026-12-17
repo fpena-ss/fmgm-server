@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_seos",
+  "info": {
+    "displayName": "SEO y compartir en redes",
+    "icon": "search",
+    "description": "Cómo aparece la página en Google y al compartirla"
+  },
+  "options": {},
+  "attributes": {
+    "metaTitulo": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "metaDescripcion": {
+      "type": "text",
+      "maxLength": 170
+    },
+    "imagenCompartir": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "noIndexar": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

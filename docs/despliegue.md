@@ -17,7 +17,7 @@ Cada push a la rama redespliega su servicio (30 s a 3 min). Un despliegue fallid
 ### Variables y almacenamiento
 
 - **Servidor:** `DATABASE_CLIENT`, `DATABASE_URL` (PostgreSQL), `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`, `NODE_ENV`, `CLIENT_URL`. Los valores no se guardan en el repo.
-- **Frontend:** `VITE_API_URL` (apunta al servidor, sin barra final). Se lee en el build.
+- **Frontend:** `VITE_API_URL` (apunta al servidor, sin barra final), leída en el build y en el servidor Node (`pnpm start` → `server/index.mjs`, ver `fmgm-ui/docs/seo.md`). En la instancia de pruebas además `NOINDEX=true` para que Google no la indexe.
 - **Archivos subidos:** volumen de Railway montado en `/app/public/uploads` del servidor. Sin ese volumen las imágenes se pierden en cada despliegue.
 - **Node:** ambos proyectos fijan Node 22 con `.node-version` y `engines` (Railway ya no usa Node 20).
 

@@ -23,7 +23,30 @@ const URL_ENLACE: FieldLabel = {
 };
 
 /** Componentes (uid = categoría.nombre). */
+const SEO_CAMPO = {
+  label: 'SEO y compartir en redes',
+  description: 'Título, descripción e imagen que ven Google y WhatsApp, Facebook, LinkedIn o X al compartir esta página. Si lo dejas vacío se usan los datos de la propia página.',
+};
+
 export const COMPONENT_LABELS: LabelMap = {
+  'shared.seo': {
+    metaTitulo: {
+      label: 'Título para Google y redes',
+      description: 'Hasta 70 caracteres. Debe describir la página y llevar la palabra clave principal. Se le añade «| Fundación MGM» automáticamente.',
+    },
+    metaDescripcion: {
+      label: 'Descripción para Google y redes',
+      description: 'Hasta 170 caracteres. Una o dos frases que inviten a entrar (es el texto que aparece bajo el título en Google).',
+    },
+    imagenCompartir: {
+      label: 'Imagen al compartir',
+      description: 'Se ve al compartir el enlace en WhatsApp, Facebook, LinkedIn o X. Ideal 1200 × 630 px. Si no pones una, se usa la de la página de inicio.',
+    },
+    noIndexar: {
+      label: 'No mostrar en buscadores',
+      description: 'Actívalo solo si esta página no debe aparecer en Google (por ejemplo páginas de prueba).',
+    },
+  },
   'about.indexed-section': {
     titulo: { label: 'Título de la sección', description: 'Se muestra como encabezado y como opción del índice.' },
     anchorId: {
@@ -286,11 +309,13 @@ const BLOQUES = {
 /** Tipos de contenido (uid = api::nombre.nombre). */
 export const CONTENT_TYPE_LABELS: LabelMap = {
   'api::about-us.about-us': {
+    seo: SEO_CAMPO,
     titulo: { label: 'Título de la página' },
     secciones: { label: 'Secciones con índice', description: 'Contenido principal, con menú lateral de navegación.' },
     Body: { label: 'Bloques adicionales', description: 'Se muestran debajo de las secciones con índice.' },
   },
   'api::contact-us.contact-us': {
+    seo: SEO_CAMPO,
     title: { label: 'Título de la página' },
     body: { label: 'Texto' },
     contactInfo: { label: 'Datos de contacto' },
@@ -307,10 +332,12 @@ export const CONTENT_TYPE_LABELS: LabelMap = {
     links: { label: 'Opciones del menú', description: 'Se muestran en este orden, de izquierda a derecha.' },
   },
   'api::inicio.inicio': {
+    seo: SEO_CAMPO,
     titulo: { label: 'Nombre interno', description: 'Solo sirve para identificar esta entrada en el admin.' },
     Body: BLOQUES,
   },
   'api::linea.linea': {
+    seo: SEO_CAMPO,
     nombre: { label: 'Nombre de la línea' },
     slug: { label: 'Dirección (slug)', description: 'Se genera a partir del nombre. Aparece en la dirección: /lineas/<slug>.' },
     descripcion: { label: 'Descripción' },
@@ -320,6 +347,7 @@ export const CONTENT_TYPE_LABELS: LabelMap = {
     Body: { label: 'Bloques adicionales' },
   },
   'api::pagina.pagina': {
+    seo: SEO_CAMPO,
     titulo: { label: 'Título de la página' },
     slug: { label: 'Dirección (slug)', description: 'Se genera a partir del título. Aparece en la dirección: /p/<slug>.' },
     Body: BLOQUES,
@@ -352,6 +380,7 @@ export const CONTENT_TYPE_LABELS: LabelMap = {
     fuenteTextos: { label: 'Fuente de los textos', description: 'Archivo de fuente (.woff2, .woff, .ttf u .otf).' },
   },
   'api::tienda.tienda': {
+    seo: SEO_CAMPO,
     titulo: { label: 'Título de la página' },
     descripcion: { label: 'Descripción' },
     whatsappNumero: {

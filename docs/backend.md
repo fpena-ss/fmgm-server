@@ -279,6 +279,12 @@ El proyecto incluye un plugin local en `fmgm-server/src/plugins/color-picker/` q
 
 ---
 
+## SEO
+
+El componente `shared.seo` (`src/components/shared/seo.json`) está en `inicio`, `about-us`, `contact-us`, `tienda`, `linea` y `pagina` con el campo `seo`: `metaTitulo` (≤ 70), `metaDescripcion` (≤ 170), `imagenCompartir` (imagen) y `noIndexar`. El frontend lo usa para el título, la descripción y la imagen al compartir; ver [SEO](../../fmgm-ui/docs/seo.md).
+
+---
+
 ## Nombres y etiquetas en español
 
 Para que el editor trabaje en español, todos los content types y componentes tienen `displayName` en español y sus campos etiquetas y descripciones en `src/admin-labels.ts` (`COMPONENT_LABELS` y `CONTENT_TYPE_LABELS`). Se aplican en el arranque (`bootstrap` de `src/index.ts`) sin pisar cambios manuales. Los **nombres técnicos de API no cambian** (por ejemplo `silder-section` conserva su ortografía).
