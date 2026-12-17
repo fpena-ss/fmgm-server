@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { COMPONENT_LABELS, CONTENT_TYPE_LABELS, type LabelMap } from './admin-labels';
 
 /**
  * Los links del menú creados antes de agregar `navType` quedaron con el valor
@@ -76,27 +77,6 @@ const ensureTitleField = async (strapi: Core.Strapi) => {
   }
 };
 
-/**
- * Etiquetas y ayudas en español para los campos nuevos del admin. Solo se aplican si el campo
- * todavía tiene la etiqueta por defecto (el nombre técnico), para no pisar lo que edite el equipo.
- */
-const FIELD_LABELS: Record<string, Record<string, { label: string; description: string }>> = {
-  'footer.footer': {
-    imagen: {
-      label: 'Imagen del footer',
-      description: 'Foto que se integra al footer. Se recomienda una imagen horizontal.',
-    },
-    imagenModo: {
-      label: 'Cómo se muestra la imagen',
-      description: 'fondo: la imagen queda detrás del contenido del footer. arriba: se muestra como una tira encima del footer.',
-    },
-    imagenOscurecer: {
-      label: 'Oscurecer la imagen de fondo',
-      description: 'Qué tanto se oscurece la foto para que el texto del footer se lea (solo con modo "fondo").',
-    },
-  },
-};
-
 /** Las entradas creadas antes de agregar los selectores del footer quedan sin valor: se completan con el valor por defecto. */
 const backfillFooterImageModes = async (strapi: Core.Strapi) => {
   const knex = strapi.db.connection;
@@ -128,19 +108,9 @@ const ensureEditableFields = async (strapi: Core.Strapi) => {
         const edit = conf.metadatas[name]?.edit;
         return !inLayout.has(name) || edit?.visible === false || edit?.editable === false;
       });
-      const labels = FIELD_LABELS[uid] ?? {};
-      const toLabel = Object.keys(labels).filter(
-        (name) => schema.attributes[name] && (conf.metadatas[name]?.edit?.label ?? name) === name,
-      );
-      if (toFix.length === 0 && toLabel.length === 0) continue;
+      if (toFix.length === 0) continue;
 
       const metadatas = { ...conf.metadatas };
-      for (const name of toLabel) {
-        metadatas[name] = {
-          ...metadatas[name],
-          edit: { ...(metadatas[name]?.edit ?? {}), ...labels[name] },
-        };
-      }
       for (const name of toFix) {
         metadatas[name] = {
           ...metadatas[name],
@@ -155,9 +125,63 @@ const ensureEditableFields = async (strapi: Core.Strapi) => {
         metadatas,
         layouts: { ...conf.layouts, edit },
       });
-      strapi.log.info(`[admin] ${uid}: formulario actualizado (campos: ${toFix.join(', ') || '-'}; etiquetas: ${toLabel.join(', ') || '-'})`);
+      strapi.log.info(`[admin] ${uid}: formulario actualizado (campos: ${toFix.join(', ')})`);
     } catch (error) {
       strapi.log.warn(`[admin] No se pudo revisar el formulario de ${uid}: ${(error as Error).message}`);
+    }
+  }
+};
+
+const normalizar = (texto: string) => texto.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/**
+ * Aplica las etiquetas y ayudas en español (admin-labels.ts) a los campos del admin.
+ * Solo toca campos cuya etiqueta sigue siendo la de por defecto (el nombre técnico) o cuya ayuda
+ * está vacía, así que lo que edite el equipo desde "Configurar la vista" se respeta.
+ */
+const applyFieldLabels = async (strapi: Core.Strapi, labels: LabelMap, tipo: 'components' | 'content-types') => {
+  const service: any = strapi.plugin('content-manager')?.service(tipo);
+  if (!service) return;
+
+  for (const [uid, fields] of Object.entries(labels)) {
+    try {
+      const schema = tipo === 'components' ? service.findComponent(uid) : strapi.contentType(uid as any);
+      if (!schema) continue;
+
+      const conf = await service.findConfiguration(schema);
+      const metadatas = { ...conf.metadatas };
+      const cambiados: string[] = [];
+
+      for (const [name, texto] of Object.entries(fields)) {
+        if (!schema.attributes[name]) continue;
+        const edit = metadatas[name]?.edit ?? {};
+        const labelPorDefecto = normalizar(edit.label ?? name) === normalizar(name);
+        const sinAyuda = !edit.description;
+        if (!labelPorDefecto && !(sinAyuda && texto.description)) continue;
+
+        metadatas[name] = {
+          ...metadatas[name],
+          edit: {
+            ...edit,
+            ...(labelPorDefecto ? { label: texto.label } : {}),
+            ...(sinAyuda && texto.description ? { description: texto.description } : {}),
+          },
+          ...(tipo === 'content-types' && labelPorDefecto && metadatas[name]?.list
+            ? { list: { ...metadatas[name].list, label: texto.label } }
+            : {}),
+        };
+        cambiados.push(name);
+      }
+      if (cambiados.length === 0) continue;
+
+      await service.updateConfiguration(schema, {
+        settings: conf.settings,
+        metadatas,
+        layouts: conf.layouts,
+      });
+      strapi.log.info(`[admin] ${uid}: etiquetas en español (${cambiados.join(', ')})`);
+    } catch (error) {
+      strapi.log.warn(`[admin] No se pudieron aplicar las etiquetas de ${uid}: ${(error as Error).message}`);
     }
   }
 };
@@ -169,6 +193,8 @@ export default {
     await backfillMenuNavType(strapi);
     await backfillFooterImageModes(strapi);
     await ensureEditableFields(strapi);
+    await applyFieldLabels(strapi, COMPONENT_LABELS, 'components');
+    await applyFieldLabels(strapi, CONTENT_TYPE_LABELS, 'content-types');
     await ensureTitleField(strapi);
   },
 };

@@ -433,7 +433,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiAboutUsAboutUs extends Struct.SingleTypeSchema {
   collectionName: 'about_uses';
   info: {
-    displayName: 'About Us';
+    displayName: 'Qui\u00E9nes somos';
     pluralName: 'about-uses';
     singularName: 'about-us';
   };
@@ -482,7 +482,7 @@ export interface ApiAboutUsAboutUs extends Struct.SingleTypeSchema {
 export interface ApiContactUsContactUs extends Struct.SingleTypeSchema {
   collectionName: 'contact_uses';
   info: {
-    displayName: 'Contact Us';
+    displayName: 'Contacto';
     pluralName: 'contact-uses';
     singularName: 'contact-us';
   };
@@ -534,7 +534,7 @@ export interface ApiContactUsContactUs extends Struct.SingleTypeSchema {
 export interface ApiFooterFooter extends Struct.SingleTypeSchema {
   collectionName: 'footers';
   info: {
-    displayName: 'Footer';
+    displayName: 'Pie de p\u00E1gina';
     pluralName: 'footers';
     singularName: 'footer';
   };
@@ -568,7 +568,7 @@ export interface ApiFooterFooter extends Struct.SingleTypeSchema {
 export interface ApiHeaderMenuHeaderMenu extends Struct.SingleTypeSchema {
   collectionName: 'header_menus';
   info: {
-    displayName: 'Header Menu';
+    displayName: 'Men\u00FA principal';
     pluralName: 'header-menus';
     singularName: 'header-menu';
   };
@@ -603,7 +603,7 @@ export interface ApiHeaderMenuHeaderMenu extends Struct.SingleTypeSchema {
 export interface ApiInicioInicio extends Struct.SingleTypeSchema {
   collectionName: 'inicios';
   info: {
-    displayName: 'Home';
+    displayName: 'Inicio';
     pluralName: 'inicios';
     singularName: 'inicio';
   };
@@ -832,7 +832,7 @@ export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
 export interface ApiThemeTheme extends Struct.SingleTypeSchema {
   collectionName: 'themes';
   info: {
-    displayName: 'Theme';
+    displayName: 'Colores y fuentes';
     pluralName: 'themes';
     singularName: 'theme';
   };

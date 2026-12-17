@@ -1,7 +1,7 @@
 {
   "collectionName": "components_sections_contenido_indexados",
   "info": {
-    "displayName": "Contenido indexado",
+    "displayName": "Contenido con índice",
     "icon": "layer",
     "description": "Secciones largas con un índice de navegación (como en Quiénes somos)"
   },

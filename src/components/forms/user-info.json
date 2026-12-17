@@ -1,7 +1,7 @@
 {
   "collectionName": "components_forms_user_infos",
   "info": {
-    "displayName": "userInfo",
+    "displayName": "Datos de la persona que escribe",
     "icon": "user"
   },
   "options": {},

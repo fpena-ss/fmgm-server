@@ -1,7 +1,7 @@
 {
   "collectionName": "components_sections_text_slider_sections",
   "info": {
-    "displayName": "textSliderSection",
+    "displayName": "Carrusel de textos",
     "icon": "connector"
   },
   "options": {},

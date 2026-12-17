@@ -1,7 +1,7 @@
 {
   "collectionName": "components_about_video_embeds",
   "info": {
-    "displayName": "Video Embebido",
+    "displayName": "Video (YouTube o Vimeo)",
     "icon": "play"
   },
   "options": {},

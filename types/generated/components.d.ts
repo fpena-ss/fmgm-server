@@ -3,7 +3,7 @@ import type { Schema, Struct } from '@strapi/strapi';
 export interface AboutIndexedSection extends Struct.ComponentSchema {
   collectionName: 'components_about_indexed_sections';
   info: {
-    displayName: 'Secci\u00F3n Indexada';
+    displayName: 'Secci\u00F3n con \u00EDndice';
     icon: 'layer';
   };
   attributes: {
@@ -18,7 +18,7 @@ export interface AboutIndexedSection extends Struct.ComponentSchema {
 export interface AboutVideoEmbed extends Struct.ComponentSchema {
   collectionName: 'components_about_video_embeds';
   info: {
-    displayName: 'Video Embebido';
+    displayName: 'Video (YouTube o Vimeo)';
     icon: 'play';
   };
   attributes: {
@@ -32,7 +32,7 @@ export interface AboutVideoEmbed extends Struct.ComponentSchema {
 export interface FooterFooter extends Struct.ComponentSchema {
   collectionName: 'components_footer_footers';
   info: {
-    displayName: 'Footer';
+    displayName: 'Pie de p\u00E1gina';
     icon: 'layout';
   };
   attributes: {
@@ -60,7 +60,7 @@ export interface FooterFooter extends Struct.ComponentSchema {
 export interface FooterInfoLink extends Struct.ComponentSchema {
   collectionName: 'components_footer_info_links';
   info: {
-    displayName: 'infoLink';
+    displayName: 'Enlace legal';
     icon: 'link';
   };
   attributes: {
@@ -72,7 +72,7 @@ export interface FooterInfoLink extends Struct.ComponentSchema {
 export interface FooterLegalInfo extends Struct.ComponentSchema {
   collectionName: 'components_footer_legal_infos';
   info: {
-    displayName: 'legalInfo';
+    displayName: 'Columna de informaci\u00F3n legal';
     icon: 'key';
   };
   attributes: {
@@ -84,7 +84,7 @@ export interface FooterLegalInfo extends Struct.ComponentSchema {
 export interface FormsContactInfo extends Struct.ComponentSchema {
   collectionName: 'components_forms_contact_infos';
   info: {
-    displayName: 'contactInfo';
+    displayName: 'Datos de contacto';
     icon: 'phone';
   };
   attributes: {
@@ -98,7 +98,7 @@ export interface FormsContactInfo extends Struct.ComponentSchema {
 export interface FormsLinks extends Struct.ComponentSchema {
   collectionName: 'components_forms_links';
   info: {
-    displayName: 'links';
+    displayName: 'Bot\u00F3n o enlace';
     icon: 'link';
   };
   attributes: {
@@ -112,7 +112,7 @@ export interface FormsLinks extends Struct.ComponentSchema {
 export interface FormsUserInfo extends Struct.ComponentSchema {
   collectionName: 'components_forms_user_infos';
   info: {
-    displayName: 'userInfo';
+    displayName: 'Datos de la persona que escribe';
     icon: 'user';
   };
   attributes: {
@@ -126,7 +126,7 @@ export interface FormsUserInfo extends Struct.ComponentSchema {
 export interface MenuDropdownItem extends Struct.ComponentSchema {
   collectionName: 'components_menu_dropdown_items';
   info: {
-    displayName: 'Dropdown Item';
+    displayName: 'Opci\u00F3n del submen\u00FA';
     icon: 'arrowRight';
   };
   attributes: {
@@ -139,7 +139,7 @@ export interface MenuDropdownItem extends Struct.ComponentSchema {
 export interface MenuLink extends Struct.ComponentSchema {
   collectionName: 'components_menu_links';
   info: {
-    displayName: 'Menu Link';
+    displayName: 'Opci\u00F3n del men\u00FA';
     icon: 'link';
   };
   attributes: {
@@ -163,7 +163,7 @@ export interface SectionsBanner extends Struct.ComponentSchema {
   collectionName: 'components_sections_banners';
   info: {
     description: 'Imagen (o video) a todo el ancho, con t\u00EDtulo, texto y bot\u00F3n encima. Sirve de portada tipo hero.';
-    displayName: 'Banner de ancho completo';
+    displayName: 'Banner con imagen o video';
     icon: 'picture';
   };
   attributes: {
@@ -211,7 +211,7 @@ export interface SectionsBanner extends Struct.ComponentSchema {
 export interface SectionsBody extends Struct.ComponentSchema {
   collectionName: 'components_sections_bodies';
   info: {
-    displayName: 'body';
+    displayName: 'Cuerpo de p\u00E1gina (antiguo)';
   };
   attributes: {
     sections: Schema.Attribute.Component<'sections.section', true>;
@@ -235,7 +235,7 @@ export interface SectionsCifraItem extends Struct.ComponentSchema {
 export interface SectionsCifras extends Struct.ComponentSchema {
   collectionName: 'components_sections_cifras';
   info: {
-    displayName: 'Cifras en cuadricula';
+    displayName: 'Cifras de impacto';
     icon: 'chartPie';
   };
   attributes: {
@@ -267,7 +267,7 @@ export interface SectionsContenidoIndexado extends Struct.ComponentSchema {
   collectionName: 'components_sections_contenido_indexados';
   info: {
     description: 'Secciones largas con un \u00EDndice de navegaci\u00F3n (como en Qui\u00E9nes somos)';
-    displayName: 'Contenido indexado';
+    displayName: 'Contenido con \u00EDndice';
     icon: 'layer';
   };
   attributes: {
@@ -351,7 +351,7 @@ export interface SectionsEstilo extends Struct.ComponentSchema {
 export interface SectionsFormularioEmbebido extends Struct.ComponentSchema {
   collectionName: 'components_sections_formularios_embebidos';
   info: {
-    displayName: 'Formulario Embebido';
+    displayName: 'Formulario incrustado';
     icon: 'paperPlane';
   };
   attributes: {
@@ -366,7 +366,7 @@ export interface SectionsFormularioEmbebido extends Struct.ComponentSchema {
 export interface SectionsGaleriaDocumentos extends Struct.ComponentSchema {
   collectionName: 'components_sections_galeria_documentos';
   info: {
-    displayName: 'Galer\u00EDa de Documentos';
+    displayName: 'Galer\u00EDa de documentos';
     icon: 'folder';
   };
   attributes: {
@@ -380,7 +380,7 @@ export interface SectionsGaleriaDocumentos extends Struct.ComponentSchema {
 export interface SectionsListaProductos extends Struct.ComponentSchema {
   collectionName: 'components_sections_lista_productos';
   info: {
-    displayName: 'Lista de Productos';
+    displayName: 'Lista de productos';
     icon: 'shoppingCart';
   };
   attributes: {
@@ -414,7 +414,7 @@ export interface SectionsMapa extends Struct.ComponentSchema {
 export interface SectionsMediaSlider extends Struct.ComponentSchema {
   collectionName: 'components_sections_media_sliders';
   info: {
-    displayName: 'mediaSlider';
+    displayName: 'Diapositiva de imagen o video';
     icon: 'bulletList';
   };
   attributes: {
@@ -430,7 +430,7 @@ export interface SectionsMediaSlider extends Struct.ComponentSchema {
 export interface SectionsNetworks extends Struct.ComponentSchema {
   collectionName: 'components_sections_networks';
   info: {
-    displayName: 'networks';
+    displayName: 'Red social';
     icon: 'oneToMany';
   };
   attributes: {
@@ -448,7 +448,7 @@ export interface SectionsNetworks extends Struct.ComponentSchema {
 export interface SectionsSection extends Struct.ComponentSchema {
   collectionName: 'components_sections_sections';
   info: {
-    displayName: 'Section';
+    displayName: 'Secci\u00F3n de texto e im\u00E1genes';
     icon: 'apps';
   };
   attributes: {
@@ -472,7 +472,7 @@ export interface SectionsSection extends Struct.ComponentSchema {
 export interface SectionsSilderSection extends Struct.ComponentSchema {
   collectionName: 'components_sections_silder_sections';
   info: {
-    displayName: 'silderSection';
+    displayName: 'Carrusel de im\u00E1genes o videos';
     icon: 'dashboard';
   };
   attributes: {
@@ -486,7 +486,7 @@ export interface SectionsSilderSection extends Struct.ComponentSchema {
 export interface SectionsTextSlider extends Struct.ComponentSchema {
   collectionName: 'components_sections_text_sliders';
   info: {
-    displayName: 'textSlider';
+    displayName: 'Texto del carrusel';
     icon: 'layer';
   };
   attributes: {
@@ -498,7 +498,7 @@ export interface SectionsTextSlider extends Struct.ComponentSchema {
 export interface SectionsTextSliderSection extends Struct.ComponentSchema {
   collectionName: 'components_sections_text_slider_sections';
   info: {
-    displayName: 'textSliderSection';
+    displayName: 'Carrusel de textos';
     icon: 'connector';
   };
   attributes: {

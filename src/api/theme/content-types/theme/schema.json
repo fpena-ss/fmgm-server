@@ -4,7 +4,7 @@
   "info": {
     "singularName": "theme",
     "pluralName": "themes",
-    "displayName": "Theme"
+    "displayName": "Colores y fuentes"
   },
   "options": {
     "draftAndPublish": true

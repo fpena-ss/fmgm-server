@@ -1,7 +1,7 @@
 {
   "collectionName": "components_sections_banners",
   "info": {
-    "displayName": "Banner de ancho completo",
+    "displayName": "Banner con imagen o video",
     "icon": "picture",
     "description": "Imagen (o video) a todo el ancho, con título, texto y botón encima. Sirve de portada tipo hero."
   },

@@ -1,7 +1,7 @@
 {
   "collectionName": "components_forms_contact_infos",
   "info": {
-    "displayName": "contactInfo",
+    "displayName": "Datos de contacto",
     "icon": "phone"
   },
   "options": {},

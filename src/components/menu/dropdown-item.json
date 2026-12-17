@@ -1,7 +1,7 @@
 {
   "collectionName": "components_menu_dropdown_items",
   "info": {
-    "displayName": "Dropdown Item",
+    "displayName": "Opción del submenú",
     "icon": "arrowRight"
   },
   "options": {},
