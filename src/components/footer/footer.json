@@ -66,6 +66,23 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "imagenModo": {
+      "type": "enumeration",
+      "enum": [
+        "fondo",
+        "arriba"
+      ],
+      "default": "fondo"
+    },
+    "imagenOscurecer": {
+      "type": "enumeration",
+      "enum": [
+        "suave",
+        "medio",
+        "fuerte"
+      ],
+      "default": "medio"
     }
   },
   "config": {}

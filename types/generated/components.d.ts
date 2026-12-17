@@ -45,6 +45,12 @@ export interface FooterFooter extends Struct.ComponentSchema {
     icon: Schema.Attribute.Media<'images' | 'files', true> &
       Schema.Attribute.Required;
     imagen: Schema.Attribute.Media<'images'>;
+    imagenModo: Schema.Attribute.Enumeration<['fondo', 'arriba']> &
+      Schema.Attribute.DefaultTo<'fondo'>;
+    imagenOscurecer: Schema.Attribute.Enumeration<
+      ['suave', 'medio', 'fuerte']
+    > &
+      Schema.Attribute.DefaultTo<'medio'>;
     legalInfo: Schema.Attribute.Component<'footer.legal-info', false>;
     networks: Schema.Attribute.Component<'sections.networks', true>;
     politicaDatos: Schema.Attribute.Media<'files'>;
