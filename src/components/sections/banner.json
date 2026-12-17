@@ -1,0 +1,55 @@
+{
+  "collectionName": "components_sections_banners",
+  "info": {
+    "displayName": "Banner de ancho completo",
+    "icon": "picture",
+    "description": "Imagen que ocupa todo el ancho de la pagina, con texto opcional encima"
+  },
+  "options": {},
+  "attributes": {
+    "imagen": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "texto": {
+      "type": "blocks"
+    },
+    "altura": {
+      "type": "enumeration",
+      "enum": [
+        "auto",
+        "baja",
+        "media",
+        "alta"
+      ],
+      "default": "auto"
+    },
+    "oscurecer": {
+      "type": "enumeration",
+      "enum": [
+        "ninguno",
+        "suave",
+        "medio",
+        "fuerte"
+      ],
+      "default": "ninguno"
+    },
+    "estilo": {
+      "type": "component",
+      "component": "sections.estilo",
+      "repeatable": false
+    },
+    "anchorId": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "config": {}
+}

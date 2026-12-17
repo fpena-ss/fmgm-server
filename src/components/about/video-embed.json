@@ -10,7 +10,7 @@
       "type": "string"
     },
     "embedUrl": {
-      "type": "string",
+      "type": "text",
       "required": true
     },
     "plataforma": {

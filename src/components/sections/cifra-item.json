@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_cifra_items",
+  "info": {
+    "displayName": "Cifra",
+    "icon": "chartBubble"
+  },
+  "options": {},
+  "attributes": {
+    "valor": {
+      "type": "string",
+      "required": true
+    },
+    "etiqueta": {
+      "type": "string"
+    },
+    "icono": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  },
+  "config": {}
+}

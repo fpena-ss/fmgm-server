@@ -58,6 +58,14 @@
       "type": "string",
       "required": false,
       "default": "Actualización en ESAL"
+    },
+    "imagen": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   },
   "config": {}

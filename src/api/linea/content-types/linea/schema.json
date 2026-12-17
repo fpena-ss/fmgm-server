@@ -56,7 +56,9 @@
         "sections.lista-productos",
         "sections.galeria-documentos",
         "sections.formulario-embebido",
-        "sections.mapa"
+        "sections.mapa",
+        "sections.banner",
+        "sections.cifras"
       ]
     }
   }

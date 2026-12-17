@@ -22,7 +22,7 @@ export interface AboutVideoEmbed extends Struct.ComponentSchema {
     icon: 'play';
   };
   attributes: {
-    embedUrl: Schema.Attribute.String & Schema.Attribute.Required;
+    embedUrl: Schema.Attribute.Text & Schema.Attribute.Required;
     plataforma: Schema.Attribute.Enumeration<['youtube', 'vimeo', 'otro']> &
       Schema.Attribute.DefaultTo<'youtube'>;
     titulo: Schema.Attribute.String;
@@ -44,6 +44,7 @@ export interface FooterFooter extends Struct.ComponentSchema {
     esalUrl: Schema.Attribute.String;
     icon: Schema.Attribute.Media<'images' | 'files', true> &
       Schema.Attribute.Required;
+    imagen: Schema.Attribute.Media<'images'>;
     legalInfo: Schema.Attribute.Component<'footer.legal-info', false>;
     networks: Schema.Attribute.Component<'sections.networks', true>;
     politicaDatos: Schema.Attribute.Media<'files'>;
@@ -152,6 +153,28 @@ export interface MenuLink extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsBanner extends Struct.ComponentSchema {
+  collectionName: 'components_sections_banners';
+  info: {
+    description: 'Imagen que ocupa todo el ancho de la pagina, con texto opcional encima';
+    displayName: 'Banner de ancho completo';
+    icon: 'picture';
+  };
+  attributes: {
+    altura: Schema.Attribute.Enumeration<['auto', 'baja', 'media', 'alta']> &
+      Schema.Attribute.DefaultTo<'auto'>;
+    anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
+    imagen: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    oscurecer: Schema.Attribute.Enumeration<
+      ['ninguno', 'suave', 'medio', 'fuerte']
+    > &
+      Schema.Attribute.DefaultTo<'ninguno'>;
+    texto: Schema.Attribute.Blocks;
+    titulo: Schema.Attribute.String;
+  };
+}
+
 export interface SectionsBody extends Struct.ComponentSchema {
   collectionName: 'components_sections_bodies';
   info: {
@@ -160,6 +183,35 @@ export interface SectionsBody extends Struct.ComponentSchema {
   attributes: {
     sections: Schema.Attribute.Component<'sections.section', true>;
     sliders: Schema.Attribute.Component<'sections.silder-section', true>;
+  };
+}
+
+export interface SectionsCifraItem extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cifra_items';
+  info: {
+    displayName: 'Cifra';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    etiqueta: Schema.Attribute.String;
+    icono: Schema.Attribute.Media<'images'>;
+    valor: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsCifras extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cifras';
+  info: {
+    displayName: 'Cifras en cuadricula';
+    icon: 'chartPie';
+  };
+  attributes: {
+    anchorId: Schema.Attribute.String;
+    columnas: Schema.Attribute.Enumeration<['dos', 'tres', 'cuatro']> &
+      Schema.Attribute.DefaultTo<'tres'>;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
+    items: Schema.Attribute.Component<'sections.cifra-item', true>;
+    titulo: Schema.Attribute.String;
   };
 }
 
@@ -175,6 +227,47 @@ export interface SectionsDocumento extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsEstilo extends Struct.ComponentSchema {
+  collectionName: 'components_sections_estilos';
+  info: {
+    description: 'Fondo, texto y espaciado del bloque';
+    displayName: 'Estilo del bloque';
+    icon: 'brush';
+  };
+  attributes: {
+    alineacionTexto: Schema.Attribute.Enumeration<
+      ['izquierda', 'centro', 'derecha']
+    >;
+    colorFondo: Schema.Attribute.String &
+      Schema.Attribute.CustomField<
+        'plugin::color-picker.color',
+        {
+          format: 'hex';
+        }
+      >;
+    colorTexto: Schema.Attribute.String &
+      Schema.Attribute.CustomField<
+        'plugin::color-picker.color',
+        {
+          format: 'hex';
+        }
+      >;
+    espaciadoInferior: Schema.Attribute.Enumeration<
+      ['ninguno', 'pequeno', 'normal', 'grande']
+    >;
+    espaciadoSuperior: Schema.Attribute.Enumeration<
+      ['ninguno', 'pequeno', 'normal', 'grande']
+    >;
+    fondo: Schema.Attribute.Enumeration<
+      ['ninguno', 'blanco', 'color', 'curva']
+    > &
+      Schema.Attribute.DefaultTo<'ninguno'>;
+    tamanoTexto: Schema.Attribute.Enumeration<
+      ['pequeno', 'normal', 'grande', 'muy_grande']
+    >;
+  };
+}
+
 export interface SectionsFormularioEmbebido extends Struct.ComponentSchema {
   collectionName: 'components_sections_formularios_embebidos';
   info: {
@@ -184,8 +277,9 @@ export interface SectionsFormularioEmbebido extends Struct.ComponentSchema {
   attributes: {
     altura: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<600>;
     anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     titulo: Schema.Attribute.String;
-    url: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.Text & Schema.Attribute.Required;
   };
 }
 
@@ -198,6 +292,7 @@ export interface SectionsGaleriaDocumentos extends Struct.ComponentSchema {
   attributes: {
     anchorId: Schema.Attribute.String;
     documentos: Schema.Attribute.Component<'sections.documento', true>;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     titulo: Schema.Attribute.String;
   };
 }
@@ -210,6 +305,7 @@ export interface SectionsListaProductos extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     titulo: Schema.Attribute.String;
     vista: Schema.Attribute.Enumeration<['grid', 'compacto', 'lista']> &
       Schema.Attribute.DefaultTo<'grid'>;
@@ -225,6 +321,7 @@ export interface SectionsMapa extends Struct.ComponentSchema {
   attributes: {
     altura: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<420>;
     anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     etiqueta: Schema.Attribute.String;
     latitud: Schema.Attribute.Decimal;
     longitud: Schema.Attribute.Decimal;
@@ -242,6 +339,7 @@ export interface SectionsMediaSlider extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     link: Schema.Attribute.String;
     media: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'> &
       Schema.Attribute.Required;
@@ -275,6 +373,7 @@ export interface SectionsSection extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     images: Schema.Attribute.Media<'images' | 'files' | 'videos', true>;
     imagesPosition: Schema.Attribute.Enumeration<
       ['Left', 'Right', 'Up', 'Down']
@@ -282,7 +381,7 @@ export interface SectionsSection extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'Right'>;
     links: Schema.Attribute.Component<'forms.links', false>;
     text: Schema.Attribute.Blocks;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -294,6 +393,7 @@ export interface SectionsSilderSection extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     items: Schema.Attribute.Component<'sections.media-slider', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -319,6 +419,7 @@ export interface SectionsTextSliderSection extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
     items: Schema.Attribute.Component<'sections.text-slider', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -337,8 +438,12 @@ declare module '@strapi/strapi' {
       'forms.user-info': FormsUserInfo;
       'menu.dropdown-item': MenuDropdownItem;
       'menu.link': MenuLink;
+      'sections.banner': SectionsBanner;
       'sections.body': SectionsBody;
+      'sections.cifra-item': SectionsCifraItem;
+      'sections.cifras': SectionsCifras;
       'sections.documento': SectionsDocumento;
+      'sections.estilo': SectionsEstilo;
       'sections.formulario-embebido': SectionsFormularioEmbebido;
       'sections.galeria-documentos': SectionsGaleriaDocumentos;
       'sections.lista-productos': SectionsListaProductos;

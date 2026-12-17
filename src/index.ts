@@ -1,20 +1,92 @@
-// import type { Core } from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
+
+/**
+ * Los links del menú creados antes de agregar `navType` quedaron con el valor
+ * en NULL. Como el campo es obligatorio, Strapi rechaza publicar el menú
+ * ("validation issue") y el selector llega vacío en el admin.
+ * Este backfill es idempotente: solo toca filas con navType vacío.
+ */
+const backfillMenuNavType = async (strapi: Core.Strapi) => {
+  const knex = strapi.db.connection;
+  const table = 'components_menu_links';
+
+  if (!(await knex.schema.hasTable(table))) return;
+
+  const rows: Array<{ id: number; url: string | null }> = await knex(table)
+    .whereNull('nav_type')
+    .select('id', 'url');
+
+  for (const { id, url } of rows) {
+    const value = (url ?? '').trim();
+    const navType = value.startsWith('#')
+      ? 'anchor'
+      : /^https?:\/\//i.test(value)
+        ? 'external'
+        : 'internal';
+    await knex(table).where({ id }).update({ nav_type: navType });
+  }
+
+  if (rows.length > 0) {
+    strapi.log.info(`[menu] navType completado en ${rows.length} link(s) del menú`);
+  }
+};
+
+/**
+ * Campos que el admin siempre debe mostrar y dejar editar. Si la configuración
+ * del Content Manager guardada en la BD (distinta en cada ambiente) los dejó
+ * ocultos o fuera del formulario, se restauran al arrancar.
+ */
+const REQUIRED_EDIT_FIELDS: Record<string, string[]> = {
+  'menu.link': ['navType'],
+  'footer.footer': ['politicaDatos', 'autorizacionDatos', 'imagen'],
+};
+
+const ensureEditableFields = async (strapi: Core.Strapi) => {
+  const service: any = strapi.plugin('content-manager')?.service('components');
+  if (!service) return;
+
+  for (const [uid, fields] of Object.entries(REQUIRED_EDIT_FIELDS)) {
+    try {
+      const schema = service.findComponent(uid);
+      if (!schema) continue;
+
+      const conf = await service.findConfiguration(schema);
+      const inLayout = new Set<string>(conf.layouts.edit.flat().map((f: { name: string }) => f.name));
+
+      const toFix = fields.filter((name) => {
+        if (!schema.attributes[name]) return false;
+        const edit = conf.metadatas[name]?.edit;
+        return !inLayout.has(name) || edit?.visible === false || edit?.editable === false;
+      });
+      if (toFix.length === 0) continue;
+
+      const metadatas = { ...conf.metadatas };
+      for (const name of toFix) {
+        metadatas[name] = {
+          ...metadatas[name],
+          edit: { ...(metadatas[name]?.edit ?? {}), visible: true, editable: true },
+        };
+      }
+      const missing = toFix.filter((name) => !inLayout.has(name));
+      const edit = [...conf.layouts.edit, ...missing.map((name) => [{ name, size: 6 }])];
+
+      await service.updateConfiguration(schema, {
+        settings: conf.settings,
+        metadatas,
+        layouts: { ...conf.layouts, edit },
+      });
+      strapi.log.info(`[admin] ${uid}: campos restaurados en el formulario (${toFix.join(', ')})`);
+    } catch (error) {
+      strapi.log.warn(`[admin] No se pudo revisar el formulario de ${uid}: ${(error as Error).message}`);
+    }
+  }
+};
 
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
   register(/* { strapi }: { strapi: Core.Strapi } */) {},
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await backfillMenuNavType(strapi);
+    await ensureEditableFields(strapi);
+  },
 };

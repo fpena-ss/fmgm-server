@@ -8,7 +8,7 @@
   "attributes": {
     "title": {
       "type": "string",
-      "required": true
+      "required": false
     },
     "text": {
       "type": "blocks"
@@ -40,6 +40,11 @@
     "anchorId": {
       "type": "string",
       "required": false
+    },
+    "estilo": {
+      "type": "component",
+      "component": "sections.estilo",
+      "repeatable": false
     }
   },
   "config": {}

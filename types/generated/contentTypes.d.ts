@@ -456,6 +456,8 @@ export interface ApiAboutUsAboutUs extends Struct.SingleTypeSchema {
         'sections.galeria-documentos',
         'sections.formulario-embebido',
         'sections.mapa',
+        'sections.banner',
+        'sections.cifras',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -503,6 +505,8 @@ export interface ApiContactUsContactUs extends Struct.SingleTypeSchema {
         'sections.galeria-documentos',
         'sections.formulario-embebido',
         'sections.mapa',
+        'sections.banner',
+        'sections.cifras',
       ]
     >;
     contactInfo: Schema.Attribute.Component<'forms.contact-info', false> &
@@ -619,6 +623,8 @@ export interface ApiInicioInicio extends Struct.SingleTypeSchema {
         'sections.galeria-documentos',
         'sections.formulario-embebido',
         'sections.mapa',
+        'sections.banner',
+        'sections.cifras',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -664,6 +670,8 @@ export interface ApiLineaLinea extends Struct.CollectionTypeSchema {
         'sections.galeria-documentos',
         'sections.formulario-embebido',
         'sections.mapa',
+        'sections.banner',
+        'sections.cifras',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -712,6 +720,8 @@ export interface ApiPaginaPagina extends Struct.CollectionTypeSchema {
         'sections.galeria-documentos',
         'sections.formulario-embebido',
         'sections.mapa',
+        'sections.banner',
+        'sections.cifras',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -896,6 +906,8 @@ export interface ApiTiendaTienda extends Struct.SingleTypeSchema {
         'sections.galeria-documentos',
         'sections.formulario-embebido',
         'sections.mapa',
+        'sections.banner',
+        'sections.cifras',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;

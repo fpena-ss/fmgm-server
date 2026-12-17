@@ -12,13 +12,22 @@
     },
     "vista": {
       "type": "enumeration",
-      "enum": ["grid", "compacto", "lista"],
+      "enum": [
+        "grid",
+        "compacto",
+        "lista"
+      ],
       "default": "grid",
       "required": false
     },
     "anchorId": {
       "type": "string",
       "required": false
+    },
+    "estilo": {
+      "type": "component",
+      "component": "sections.estilo",
+      "repeatable": false
     }
   },
   "config": {}

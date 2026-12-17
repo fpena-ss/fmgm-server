@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_sections_cifras",
+  "info": {
+    "displayName": "Cifras en cuadricula",
+    "icon": "chartPie"
+  },
+  "options": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": false
+    },
+    "items": {
+      "type": "component",
+      "component": "sections.cifra-item",
+      "repeatable": true
+    },
+    "columnas": {
+      "type": "enumeration",
+      "enum": [
+        "dos",
+        "tres",
+        "cuatro"
+      ],
+      "default": "tres"
+    },
+    "estilo": {
+      "type": "component",
+      "component": "sections.estilo",
+      "repeatable": false
+    },
+    "anchorId": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "config": {}
+}

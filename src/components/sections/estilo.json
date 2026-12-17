@@ -1,0 +1,71 @@
+{
+  "collectionName": "components_sections_estilos",
+  "info": {
+    "displayName": "Estilo del bloque",
+    "icon": "brush",
+    "description": "Fondo, texto y espaciado del bloque"
+  },
+  "options": {},
+  "attributes": {
+    "fondo": {
+      "type": "enumeration",
+      "enum": [
+        "ninguno",
+        "blanco",
+        "color",
+        "curva"
+      ],
+      "default": "ninguno"
+    },
+    "colorFondo": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "options": {
+        "format": "hex"
+      }
+    },
+    "colorTexto": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "options": {
+        "format": "hex"
+      }
+    },
+    "alineacionTexto": {
+      "type": "enumeration",
+      "enum": [
+        "izquierda",
+        "centro",
+        "derecha"
+      ]
+    },
+    "tamanoTexto": {
+      "type": "enumeration",
+      "enum": [
+        "pequeno",
+        "normal",
+        "grande",
+        "muy_grande"
+      ]
+    },
+    "espaciadoSuperior": {
+      "type": "enumeration",
+      "enum": [
+        "ninguno",
+        "pequeno",
+        "normal",
+        "grande"
+      ]
+    },
+    "espaciadoInferior": {
+      "type": "enumeration",
+      "enum": [
+        "ninguno",
+        "pequeno",
+        "normal",
+        "grande"
+      ]
+    }
+  },
+  "config": {}
+}

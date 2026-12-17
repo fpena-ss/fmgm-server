@@ -11,7 +11,7 @@
       "required": false
     },
     "url": {
-      "type": "string",
+      "type": "text",
       "required": true
     },
     "altura": {
@@ -22,6 +22,11 @@
     "anchorId": {
       "type": "string",
       "required": false
+    },
+    "estilo": {
+      "type": "component",
+      "component": "sections.estilo",
+      "repeatable": false
     }
   },
   "config": {}

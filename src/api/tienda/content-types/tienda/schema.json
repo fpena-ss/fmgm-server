@@ -34,7 +34,11 @@
     },
     "vista": {
       "type": "enumeration",
-      "enum": ["grid", "compacto", "lista"],
+      "enum": [
+        "grid",
+        "compacto",
+        "lista"
+      ],
       "default": "grid",
       "required": false
     },
@@ -48,7 +52,9 @@
         "sections.lista-productos",
         "sections.galeria-documentos",
         "sections.formulario-embebido",
-        "sections.mapa"
+        "sections.mapa",
+        "sections.banner",
+        "sections.cifras"
       ]
     }
   }
