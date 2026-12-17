@@ -32,6 +32,16 @@
         "Down"
       ]
     },
+    "anchoImagen": {
+      "type": "enumeration",
+      "enum": [
+        "normal",
+        "mediana",
+        "ancho",
+        "pantalla"
+      ],
+      "default": "normal"
+    },
     "links": {
       "type": "component",
       "component": "forms.links",

@@ -220,7 +220,7 @@ export interface SectionsCifraItem extends Struct.ComponentSchema {
     icon: 'chartBubble';
   };
   attributes: {
-    etiqueta: Schema.Attribute.String;
+    etiqueta: Schema.Attribute.Text;
     icono: Schema.Attribute.Media<'images'>;
     valor: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -234,9 +234,24 @@ export interface SectionsCifras extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
+    colorFranja: Schema.Attribute.String &
+      Schema.Attribute.CustomField<
+        'plugin::color-picker.color',
+        {
+          format: 'hex';
+        }
+      >;
+    colorNumero: Schema.Attribute.String &
+      Schema.Attribute.CustomField<
+        'plugin::color-picker.color',
+        {
+          format: 'hex';
+        }
+      >;
     columnas: Schema.Attribute.Enumeration<['dos', 'tres', 'cuatro']> &
       Schema.Attribute.DefaultTo<'tres'>;
     estilo: Schema.Attribute.Component<'sections.estilo', false>;
+    franjaTitulo: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     items: Schema.Attribute.Component<'sections.cifra-item', true>;
     titulo: Schema.Attribute.String;
   };
@@ -272,6 +287,13 @@ export interface SectionsEstilo extends Struct.ComponentSchema {
           format: 'hex';
         }
       >;
+    colorFondoFin: Schema.Attribute.String &
+      Schema.Attribute.CustomField<
+        'plugin::color-picker.color',
+        {
+          format: 'hex';
+        }
+      >;
     colorTexto: Schema.Attribute.String &
       Schema.Attribute.CustomField<
         'plugin::color-picker.color',
@@ -286,7 +308,7 @@ export interface SectionsEstilo extends Struct.ComponentSchema {
       ['ninguno', 'pequeno', 'normal', 'grande']
     >;
     fondo: Schema.Attribute.Enumeration<
-      ['ninguno', 'blanco', 'color', 'curva']
+      ['ninguno', 'blanco', 'color', 'curva', 'tarjeta']
     > &
       Schema.Attribute.DefaultTo<'ninguno'>;
     tamanoTexto: Schema.Attribute.Enumeration<
@@ -399,6 +421,10 @@ export interface SectionsSection extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
+    anchoImagen: Schema.Attribute.Enumeration<
+      ['normal', 'mediana', 'ancho', 'pantalla']
+    > &
+      Schema.Attribute.DefaultTo<'normal'>;
     anchorId: Schema.Attribute.String;
     estilo: Schema.Attribute.Component<'sections.estilo', false>;
     images: Schema.Attribute.Media<'images' | 'files' | 'videos', true>;

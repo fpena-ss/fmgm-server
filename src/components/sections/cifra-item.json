@@ -11,7 +11,7 @@
       "required": true
     },
     "etiqueta": {
-      "type": "string"
+      "type": "text"
     },
     "icono": {
       "type": "media",

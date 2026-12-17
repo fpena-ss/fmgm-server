@@ -124,6 +124,15 @@ const PresetColor = styled.button<{ $color: string }>`
   }
 `;
 
+// Colores de la marca (primera fila) y colores generales
+const BRAND_COLORS = [
+  '#002432', // azul MGM
+  '#377964', // verde MGM
+  '#E1E049', // lima MGM
+  '#FFFFFF', // blanco
+  '#EEF2F0', // gris claro
+];
+
 const PRESET_COLORS = [
   '#FF6B6B',
   '#4ECDC4',
@@ -317,6 +326,18 @@ export const ColorPickerInput: React.FC<ColorPickerInputProps> = ({
                 <HexColorPicker color={rgbaToHex(rgbaColor)} onChange={handleColorChange} />
               )}
               
+              <PresetColors>
+                {BRAND_COLORS.map((color) => (
+                  <PresetColor
+                    key={`brand-${color}`}
+                    $color={color}
+                    onClick={() => handlePresetClick(color)}
+                    title={`Marca ${color}`}
+                    type="button"
+                    style={{ borderColor: '#dcdce4' }}
+                  />
+                ))}
+              </PresetColors>
               <PresetColors>
                 {PRESET_COLORS.map((color) => (
                   <PresetColor

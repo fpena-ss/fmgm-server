@@ -871,6 +871,8 @@ export interface ApiThemeTheme extends Struct.SingleTypeSchema {
           format: 'hex';
         }
       >;
+    fuenteTextos: Schema.Attribute.Media<'files'>;
+    fuenteTitulos: Schema.Attribute.Media<'files'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::theme.theme'> &
       Schema.Attribute.Private;

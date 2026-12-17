@@ -10,6 +10,24 @@
       "type": "string",
       "required": false
     },
+    "franjaTitulo": {
+      "type": "boolean",
+      "default": false
+    },
+    "colorFranja": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "options": {
+        "format": "hex"
+      }
+    },
+    "colorNumero": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "options": {
+        "format": "hex"
+      }
+    },
     "items": {
       "type": "component",
       "component": "sections.cifra-item",

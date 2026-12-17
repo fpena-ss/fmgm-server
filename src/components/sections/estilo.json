@@ -13,11 +13,19 @@
         "ninguno",
         "blanco",
         "color",
-        "curva"
+        "curva",
+        "tarjeta"
       ],
       "default": "ninguno"
     },
     "colorFondo": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "options": {
+        "format": "hex"
+      }
+    },
+    "colorFondoFin": {
       "type": "customField",
       "customField": "plugin::color-picker.color",
       "options": {
