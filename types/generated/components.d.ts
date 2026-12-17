@@ -510,7 +510,7 @@ export interface SectionsTextSliderSection extends Struct.ComponentSchema {
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ComponentSchemas {
       'about.indexed-section': AboutIndexedSection;
       'about.video-embed': AboutVideoEmbed;
