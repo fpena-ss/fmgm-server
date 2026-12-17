@@ -48,7 +48,7 @@ const REQUIRED_EDIT_FIELDS: Record<string, string[] | 'all'> = {
  * Los single types Home y Footer mostraban su documentId (texto aleatorio) como título en el
  * admin porque no tenían ningún campo de texto. Ahora tienen `titulo` y se usa como campo principal.
  */
-const TITLE_FIELD_TYPES = ['api::inicio.inicio', 'api::footer.footer'];
+const TITLE_FIELD_TYPES = ['api::inicio.inicio', 'api::footer.footer', 'api::theme.theme'];
 
 const ensureTitleField = async (strapi: Core.Strapi) => {
   const service: any = strapi.plugin('content-manager')?.service('content-types');

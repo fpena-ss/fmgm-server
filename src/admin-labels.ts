@@ -343,6 +343,7 @@ export const CONTENT_TYPE_LABELS: LabelMap = {
     orden: { label: 'Orden', description: 'Número: los proyectos con número menor aparecen primero.' },
   },
   'api::theme.theme': {
+    titulo: { label: 'Nombre interno', description: 'Solo sirve para identificar esta entrada en el admin.' },
     fmgmBlueColor: { label: 'Color principal (azul)' },
     fmgmGreenColor: { label: 'Color secundario (verde)' },
     fmgmLimeColor: { label: 'Color de acento (lima)' },
