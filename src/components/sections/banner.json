@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Banner de ancho completo",
     "icon": "picture",
-    "description": "Imagen que ocupa todo el ancho de la pagina, con texto opcional encima"
+    "description": "Imagen (o video) a todo el ancho, con título, texto y botón encima. Sirve de portada tipo hero."
   },
   "options": {},
   "attributes": {
@@ -20,6 +20,69 @@
     },
     "texto": {
       "type": "blocks"
+    },
+    "palabraDestacada": {
+      "type": "string"
+    },
+    "colorDestacado": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "options": {
+        "format": "hex"
+      }
+    },
+    "tamanoTitulo": {
+      "type": "enumeration",
+      "enum": [
+        "normal",
+        "grande",
+        "muy_grande"
+      ],
+      "default": "normal"
+    },
+    "alineacion": {
+      "type": "enumeration",
+      "enum": [
+        "izquierda",
+        "centro",
+        "derecha"
+      ],
+      "default": "centro"
+    },
+    "posicionVertical": {
+      "type": "enumeration",
+      "enum": [
+        "arriba",
+        "centro",
+        "abajo"
+      ],
+      "default": "centro"
+    },
+    "botonTexto": {
+      "type": "string"
+    },
+    "botonUrl": {
+      "type": "string"
+    },
+    "botonEstilo": {
+      "type": "enumeration",
+      "enum": [
+        "primario",
+        "secundario"
+      ],
+      "default": "primario"
+    },
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "superponerMenu": {
+      "type": "boolean",
+      "default": false
     },
     "altura": {
       "type": "enumeration",

@@ -156,22 +156,49 @@ export interface MenuLink extends Struct.ComponentSchema {
 export interface SectionsBanner extends Struct.ComponentSchema {
   collectionName: 'components_sections_banners';
   info: {
-    description: 'Imagen que ocupa todo el ancho de la pagina, con texto opcional encima';
+    description: 'Imagen (o video) a todo el ancho, con t\u00EDtulo, texto y bot\u00F3n encima. Sirve de portada tipo hero.';
     displayName: 'Banner de ancho completo';
     icon: 'picture';
   };
   attributes: {
+    alineacion: Schema.Attribute.Enumeration<
+      ['izquierda', 'centro', 'derecha']
+    > &
+      Schema.Attribute.DefaultTo<'centro'>;
     altura: Schema.Attribute.Enumeration<['auto', 'baja', 'media', 'alta']> &
       Schema.Attribute.DefaultTo<'auto'>;
     anchorId: Schema.Attribute.String;
+    botonEstilo: Schema.Attribute.Enumeration<['primario', 'secundario']> &
+      Schema.Attribute.DefaultTo<'primario'>;
+    botonTexto: Schema.Attribute.String;
+    botonUrl: Schema.Attribute.String;
+    colorDestacado: Schema.Attribute.String &
+      Schema.Attribute.CustomField<
+        'plugin::color-picker.color',
+        {
+          format: 'hex';
+        }
+      >;
     estilo: Schema.Attribute.Component<'sections.estilo', false>;
     imagen: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     oscurecer: Schema.Attribute.Enumeration<
       ['ninguno', 'suave', 'medio', 'fuerte']
     > &
       Schema.Attribute.DefaultTo<'ninguno'>;
+    palabraDestacada: Schema.Attribute.String;
+    posicionVertical: Schema.Attribute.Enumeration<
+      ['arriba', 'centro', 'abajo']
+    > &
+      Schema.Attribute.DefaultTo<'centro'>;
+    superponerMenu: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    tamanoTitulo: Schema.Attribute.Enumeration<
+      ['normal', 'grande', 'muy_grande']
+    > &
+      Schema.Attribute.DefaultTo<'normal'>;
     texto: Schema.Attribute.Blocks;
     titulo: Schema.Attribute.String;
+    video: Schema.Attribute.Media<'videos'>;
   };
 }
 

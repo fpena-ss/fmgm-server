@@ -36,9 +36,44 @@ const backfillMenuNavType = async (strapi: Core.Strapi) => {
  * del Content Manager guardada en la BD (distinta en cada ambiente) los dejó
  * ocultos o fuera del formulario, se restauran al arrancar.
  */
-const REQUIRED_EDIT_FIELDS: Record<string, string[]> = {
-  'menu.link': ['navType'],
-  'footer.footer': ['politicaDatos', 'autorizacionDatos', 'imagen'],
+const REQUIRED_EDIT_FIELDS: Record<string, string[] | 'all'> = {
+  // 'all': todos los campos del componente (el admin dejaba varios con "No permissions to see this field")
+  'menu.link': 'all',
+  'menu.dropdown-item': 'all',
+  'footer.footer': 'all',
+};
+
+/**
+ * Los single types Home y Footer mostraban su documentId (texto aleatorio) como título en el
+ * admin porque no tenían ningún campo de texto. Ahora tienen `titulo` y se usa como campo principal.
+ */
+const TITLE_FIELD_TYPES = ['api::inicio.inicio', 'api::footer.footer'];
+
+const ensureTitleField = async (strapi: Core.Strapi) => {
+  const service: any = strapi.plugin('content-manager')?.service('content-types');
+  for (const uid of TITLE_FIELD_TYPES) {
+    try {
+      const model: any = strapi.contentType(uid as any);
+      const default_ = model.attributes.titulo?.default;
+      if (!default_) continue;
+
+      const table = strapi.db.metadata.get(uid).tableName;
+      const updated = await strapi.db.connection(table).whereNull('titulo').update({ titulo: default_ });
+      if (updated) strapi.log.info(`[admin] ${uid}: titulo completado en ${updated} fila(s)`);
+
+      if (!service) continue;
+      const conf = await service.findConfiguration(model);
+      if (conf.settings.mainField === 'titulo') continue;
+      await service.updateConfiguration(model, {
+        settings: { ...conf.settings, mainField: 'titulo' },
+        metadatas: conf.metadatas,
+        layouts: conf.layouts,
+      });
+      strapi.log.info(`[admin] ${uid}: campo principal = titulo`);
+    } catch (error) {
+      strapi.log.warn(`[admin] No se pudo fijar el título de ${uid}: ${(error as Error).message}`);
+    }
+  }
 };
 
 const ensureEditableFields = async (strapi: Core.Strapi) => {
@@ -53,7 +88,10 @@ const ensureEditableFields = async (strapi: Core.Strapi) => {
       const conf = await service.findConfiguration(schema);
       const inLayout = new Set<string>(conf.layouts.edit.flat().map((f: { name: string }) => f.name));
 
-      const toFix = fields.filter((name) => {
+      const names = fields === 'all'
+          ? Object.keys(schema.attributes).filter((n) => !['id', 'documentId'].includes(n))
+          : fields;
+      const toFix = names.filter((name) => {
         if (!schema.attributes[name]) return false;
         const edit = conf.metadatas[name]?.edit;
         return !inLayout.has(name) || edit?.visible === false || edit?.editable === false;
@@ -88,5 +126,6 @@ export default {
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await backfillMenuNavType(strapi);
     await ensureEditableFields(strapi);
+    await ensureTitleField(strapi);
   },
 };
