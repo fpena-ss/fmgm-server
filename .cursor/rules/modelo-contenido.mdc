@@ -1,0 +1,11 @@
+---
+description: Modelo de contenido de Strapi (schemas, componentes y etiquetas)
+globs: src/api/**/schema.json,src/components/**/*.json,src/admin-labels.ts,src/index.ts
+alwaysApply: false
+---
+
+- Al tocar un schema, revisa los dos repos: skill `agregar-bloque-contenido`.
+- Todo campo/componente lleva `displayName` y etiquetas en español en `src/admin-labels.ts` (skill `etiquetas-admin-espanol`).
+- Los nombres técnicos no se renombran (`silder-section` es intencional).
+- `types/generated/` lo regenera Strapi; no se edita a mano.
+- Actualizar Strapi solo con `npx @strapi/upgrade` (skill `actualizar-strapi`). Node ≥ 22.19.
