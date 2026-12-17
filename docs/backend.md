@@ -1,6 +1,6 @@
 # Backend — Strapi
 
-El backend usa **Strapi 5** como CMS headless. Expone una API REST automática consumida por el frontend.
+El backend usa **Strapi 5.67** (Node ≥ 22.19, npm) como CMS headless. Expone una API REST automática consumida por el frontend.
 
 - Código fuente: `fmgm-server/`
 - Admin Panel: `http://localhost:1337/admin`
@@ -47,7 +47,15 @@ Ruta de API: `GET /api/tienda`
 
 Ruta de API: `GET /api/about-us`
 
-Contiene información institucional con secciones configurables mediante Dynamic Zone en el campo `Body`.
+Página institucional “Quiénes somos”.
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `titulo` | String | Título de la página |
+| `secciones` | Componente `about.indexed-section` (repetible) | Secciones del índice lateral (título, `anchorId`, texto, imágenes, videos) |
+| `Body` | Dynamic Zone | Bloques adicionales (banner, cifras, etc.) |
+
+El mismo contenido se puede reutilizar en cualquier página con el bloque `sections.contenido-indexado`.
 
 ---
 
@@ -86,7 +94,7 @@ Ruta de API: `GET /api/header-menu`
 
 Ruta de API: `GET /api/theme`
 
-Define los colores del tema del sitio (color primario, secundario, fondo, etc.) que se aplican como variables CSS.
+Define los colores del tema del sitio (azul, verde, lima y fondo) y, opcionalmente, las fuentes de títulos y textos (`fuenteTitulos`, `fuenteTextos`; woff2, woff, ttf u otf). Sin fuentes subidas se usa Poppins. El campo `titulo` ("Colores y fuentes") es solo el nombre que muestra el Content Manager.
 
 ---
 
@@ -180,6 +188,7 @@ Usados principalmente en el campo `Body` (Dynamic Zone) de todas las páginas.
 | `sections.media-slider` | Slide de un único medio (imagen o video) con texto y link superpuestos |
 | `sections.text-slider-section` | Slider de bloques solo texto |
 | `sections.lista-productos` | Muestra el catálogo de productos con vista configurable |
+| `sections.contenido-indexado` | Texto largo con índice que sigue el scroll (ver [Dynamic Zones](../../fmgm-ui/docs/dynamic-zones.md)) |
 | `sections.galeria-documentos` | Galería de documentos PDF descargables |
 | `sections.formulario-embebido` | Formulario externo embebido (Google Forms, Microsoft Forms, etc.) |
 | `sections.mapa` | Mapa interactivo (Leaflet/OpenStreetMap) o iframe embebido |
@@ -222,7 +231,7 @@ Usados principalmente en el campo `Body` (Dynamic Zone) de todas las páginas.
 
 | Componente | Descripción |
 |------------|-------------|
-| `about.indexed-section` | Sección numerada para la página "Nosotros" |
+| `about.indexed-section` | Sección con índice: `titulo`, `anchorId`, `cuerpo` (blocks), `imagenes`, `videosEmbedded`. La usan “Nosotros” y `sections.contenido-indexado` |
 | `about.video-embed` | Embed de video para la página "Nosotros" |
 
 ---
@@ -270,10 +279,27 @@ El proyecto incluye un plugin local en `fmgm-server/src/plugins/color-picker/` q
 
 ---
 
+## Nombres y etiquetas en español
+
+Para que el editor trabaje en español, todos los content types y componentes tienen `displayName` en español y sus campos etiquetas y descripciones en `src/admin-labels.ts` (`COMPONENT_LABELS` y `CONTENT_TYPE_LABELS`). Se aplican en el arranque (`bootstrap` de `src/index.ts`) sin pisar cambios manuales. Los **nombres técnicos de API no cambian** (por ejemplo `silder-section` conserva su ortografía).
+
+Los single types sin campo de título natural (`inicio`, `footer`, `theme`) tienen un campo `titulo` interno para que el Content Manager muestre un nombre legible (`TITLE_FIELD_TYPES` en `src/index.ts`).
+
+---
+
+## Requisitos y actualización de Strapi
+
+- Node ≥ 22.19 (Strapi 5.59+ y 5.61+ ya no soportan Node 20). Está fijado en `.node-version` y en `engines` de `package.json` para que Railway use Node 22.
+- Actualizar siempre con la herramienta oficial: `npx @strapi/upgrade to <versión> --dry` y luego sin `--dry`; no editar versiones a mano. Ver [Despliegue](./despliegue.md).
+- Después de actualizar: arrancar, abrir el admin, guardar y publicar un registro, y revisar la API pública.
+
+---
+
 ## Agregar un nuevo content type
 
 1. En el Admin Panel de Strapi, ve a **Content-Type Builder**.
 2. Crea el nuevo tipo (Single Type o Collection Type) con sus campos.
 3. Strapi genera automáticamente el schema en `src/api/<nombre>/content-types/<nombre>/schema.json`.
 4. Habilita el permiso `find` para el rol `Public` en **Settings → Roles → Public**.
-5. Crea el servicio, query hook e interfaces en el frontend. Ver [Guía de desarrollo](../../fmgm-ui/docs/guia-desarrollo.md).
+5. Agrega sus etiquetas en `src/admin-labels.ts` (español).
+6. Crea el servicio, query hook e interfaces en el frontend. Ver [Guía de desarrollo](../../fmgm-ui/docs/guia-desarrollo.md).

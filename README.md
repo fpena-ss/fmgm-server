@@ -1,61 +1,35 @@
-# 🚀 Getting started with Strapi
+# fmgm-server — Backend FMGM
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+CMS headless de la Fundación MGM con **Strapi 5.67** (Node ≥ 22.19, TypeScript). Expone la API REST que consume `fmgm-ui` y el panel de administración en español.
 
-### `develop`
+## Comandos
 
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
-
-```
-npm run develop
-# or
-yarn develop
-```
-
-### `start`
-
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
-
-```
-npm run start
-# or
-yarn start
+```bash
+npm install
+cp .env.example .env     # APP_KEYS, API_TOKEN_SALT, ADMIN_JWT_SECRET, TRANSFER_TOKEN_SALT, JWT_SECRET, ENCRYPTION_KEY
+npm run dev              # http://localhost:1337 · admin: /admin · API: /api
+npm run build            # compila el panel de administración
+npm run start            # producción (sin recarga automática)
+npm run upgrade:dry      # simula una actualización de Strapi
 ```
 
-### `build`
+Desarrollo usa SQLite (`.tmp/data.db`); producción, PostgreSQL (`DATABASE_CLIENT=postgres` y `DATABASE_URL`).
 
-Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
-
-```
-npm run build
-# or
-yarn build
-```
-
-## ⚙️ Deployment
-
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
+## Estructura
 
 ```
-yarn strapi deploy
+src/
+├── api/                 # Content types (schema, controladores, rutas, servicios)
+├── components/          # Componentes: sections, menu, footer, forms, about
+├── plugins/color-picker # Campo de color para el tema
+├── admin-labels.ts      # Nombres, etiquetas y descripciones en español
+└── index.ts             # register / bootstrap
 ```
 
-## 📚 Learn more
+## Documentación
 
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
+- [Backend: content types, componentes y API](./docs/backend.md)
+- [Despliegue y actualizaciones](./docs/despliegue.md)
+- [Contexto técnico](./docs/contexto-tecnico.md) · [Inicio rápido](./docs/inicio-rapido.md)
 
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
-
-## ✨ Community
-
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
-
----
-
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+Despliegue: Railway (`main` → producción). El servidor se despliega **antes** que el frontend.
