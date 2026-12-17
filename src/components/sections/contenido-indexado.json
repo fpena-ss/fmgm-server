@@ -1,0 +1,57 @@
+{
+  "collectionName": "components_sections_contenido_indexados",
+  "info": {
+    "displayName": "Contenido indexado",
+    "icon": "layer",
+    "description": "Secciones largas con un índice de navegación (como en Quiénes somos)"
+  },
+  "options": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": false
+    },
+    "tituloIndice": {
+      "type": "string",
+      "default": "Contenido"
+    },
+    "posicionIndice": {
+      "type": "enumeration",
+      "enum": [
+        "izquierda",
+        "derecha",
+        "arriba",
+        "oculto"
+      ],
+      "default": "izquierda"
+    },
+    "columnasImagenes": {
+      "type": "enumeration",
+      "enum": [
+        "una",
+        "dos",
+        "tres"
+      ],
+      "default": "tres"
+    },
+    "separarSecciones": {
+      "type": "boolean",
+      "default": true
+    },
+    "secciones": {
+      "type": "component",
+      "component": "about.indexed-section",
+      "repeatable": true
+    },
+    "estilo": {
+      "type": "component",
+      "component": "sections.estilo",
+      "repeatable": false
+    },
+    "anchorId": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "config": {}
+}

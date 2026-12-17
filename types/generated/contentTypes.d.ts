@@ -458,6 +458,7 @@ export interface ApiAboutUsAboutUs extends Struct.SingleTypeSchema {
         'sections.mapa',
         'sections.banner',
         'sections.cifras',
+        'sections.contenido-indexado',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -507,6 +508,7 @@ export interface ApiContactUsContactUs extends Struct.SingleTypeSchema {
         'sections.mapa',
         'sections.banner',
         'sections.cifras',
+        'sections.contenido-indexado',
       ]
     >;
     contactInfo: Schema.Attribute.Component<'forms.contact-info', false> &
@@ -626,6 +628,7 @@ export interface ApiInicioInicio extends Struct.SingleTypeSchema {
         'sections.mapa',
         'sections.banner',
         'sections.cifras',
+        'sections.contenido-indexado',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -674,6 +677,7 @@ export interface ApiLineaLinea extends Struct.CollectionTypeSchema {
         'sections.mapa',
         'sections.banner',
         'sections.cifras',
+        'sections.contenido-indexado',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -724,6 +728,7 @@ export interface ApiPaginaPagina extends Struct.CollectionTypeSchema {
         'sections.mapa',
         'sections.banner',
         'sections.cifras',
+        'sections.contenido-indexado',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -912,6 +917,7 @@ export interface ApiTiendaTienda extends Struct.SingleTypeSchema {
         'sections.mapa',
         'sections.banner',
         'sections.cifras',
+        'sections.contenido-indexado',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;

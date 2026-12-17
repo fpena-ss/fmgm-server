@@ -37,7 +37,8 @@
         "sections.formulario-embebido",
         "sections.mapa",
         "sections.banner",
-        "sections.cifras"
+        "sections.cifras",
+        "sections.contenido-indexado"
       ]
     }
   }

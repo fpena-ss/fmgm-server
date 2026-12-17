@@ -263,6 +263,31 @@ export interface SectionsCifras extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsContenidoIndexado extends Struct.ComponentSchema {
+  collectionName: 'components_sections_contenido_indexados';
+  info: {
+    description: 'Secciones largas con un \u00EDndice de navegaci\u00F3n (como en Qui\u00E9nes somos)';
+    displayName: 'Contenido indexado';
+    icon: 'layer';
+  };
+  attributes: {
+    anchorId: Schema.Attribute.String;
+    columnasImagenes: Schema.Attribute.Enumeration<['una', 'dos', 'tres']> &
+      Schema.Attribute.DefaultTo<'tres'>;
+    estilo: Schema.Attribute.Component<'sections.estilo', false>;
+    posicionIndice: Schema.Attribute.Enumeration<
+      ['izquierda', 'derecha', 'arriba', 'oculto']
+    > &
+      Schema.Attribute.DefaultTo<'izquierda'>;
+    secciones: Schema.Attribute.Component<'about.indexed-section', true>;
+    separarSecciones: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    titulo: Schema.Attribute.String;
+    tituloIndice: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Contenido'>;
+  };
+}
+
 export interface SectionsDocumento extends Struct.ComponentSchema {
   collectionName: 'components_sections_documentos';
   info: {
@@ -501,6 +526,7 @@ declare module '@strapi/strapi' {
       'sections.body': SectionsBody;
       'sections.cifra-item': SectionsCifraItem;
       'sections.cifras': SectionsCifras;
+      'sections.contenido-indexado': SectionsContenidoIndexado;
       'sections.documento': SectionsDocumento;
       'sections.estilo': SectionsEstilo;
       'sections.formulario-embebido': SectionsFormularioEmbebido;
